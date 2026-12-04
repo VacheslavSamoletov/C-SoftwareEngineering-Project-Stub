@@ -9,8 +9,9 @@ FetchContent_Declare(
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
-add_executable(gbm_test gbm_test.cpp)
-target_link_libraries(gbm_test PRIVATE mc_core GTest::gtest_main)
-
 include(GoogleTest)
+
+add_executable(gbm_test gbm_test.cpp)
+target_link_libraries(gbm_test PRIVATE vol_core GTest::gtest_main)
+vol_set_warnings(gbm_test)
 gtest_discover_tests(gbm_test)
