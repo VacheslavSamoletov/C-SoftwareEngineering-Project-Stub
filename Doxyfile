@@ -1,4 +1,4 @@
-PROJECT_NAME           = "MC Option Pricing"
+PROJECT_NAME           = "MOEX Volatility Forecast"
 INPUT                  = src README.md
 RECURSIVE              = YES
 USE_MDFILE_AS_MAINPAGE = README.md
