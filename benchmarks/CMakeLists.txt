@@ -12,4 +12,5 @@ set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googlebenchmark)
 
 add_executable(gbm_bench gbm_bench.cpp)
-target_link_libraries(gbm_bench PRIVATE mc_core benchmark::benchmark_main)
+target_link_libraries(gbm_bench PRIVATE vol_core benchmark::benchmark_main)
+vol_set_warnings(gbm_bench)
