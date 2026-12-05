@@ -22,3 +22,8 @@ target_compile_definitions(csv_snapshot_test PRIVATE
     VOL_TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/data")
 vol_set_warnings(csv_snapshot_test)
 gtest_discover_tests(csv_snapshot_test)
+
+add_executable(daily_rv_test daily_rv_test.cpp)
+target_link_libraries(daily_rv_test PRIVATE vol_core GTest::gtest_main)
+vol_set_warnings(daily_rv_test)
+gtest_discover_tests(daily_rv_test)
