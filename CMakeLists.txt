@@ -19,7 +19,9 @@ endfunction()
 add_library(vol_core STATIC
     src/core/gbm.cpp
     src/core/daily_rv.cpp
-    src/core/ols.cpp)
+    src/core/ols.cpp
+    src/core/naive_model.cpp
+    src/core/har_model.cpp)
 target_include_directories(vol_core PUBLIC src/core)
 vol_set_warnings(vol_core)
 
