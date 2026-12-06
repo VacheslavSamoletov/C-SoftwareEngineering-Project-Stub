@@ -1,14 +1,17 @@
 /**
  * \file evaluation.hpp
- * \brief Out-of-sample evaluation: losses on variance and metrics.
+ * \brief Out-of-sample evaluation: rolling window, losses on variance, metrics.
  */
 
 #pragma once
 
 #include <cstddef>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
+
+#include "vol_model.hpp"
 
 namespace vol {
 
@@ -57,12 +60,31 @@ double mse_loss(double rv, double h);
 double qlike_loss(double rv, double h);
 
 /**
+ * \brief Rolling-window one-day-ahead forecasts.
+ *
+ * For every T = window, ..., n-1 each model is fitted on rv[T-window .. T-1]
+ * and forecasts day T, so the forecast uses only days strictly before T.
+ * An exception from fit() or forecast() makes this step invalid and the loop
+ * continues.
+ *
+ * \param rv Daily RV series, oldest first; all values finite and > 0.
+ * \param models Models to evaluate; they are refitted on every step.
+ * \param window Window length in days.
+ * \return Records ordered by T, then by the order of models; empty if n <= window.
+ * \throws std::invalid_argument If window == 0, models is empty or contains
+ *         nullptr, or rv has a non-finite or non-positive value.
+ */
+std::vector<ForecastRecord> rolling_forecasts(const std::vector<double>& rv,
+                                              const std::vector<std::unique_ptr<IVolModel>>& models,
+                                              std::size_t window = 500);
+
+/**
  * \brief Mean losses per model over the days where all listed models are valid.
  *
  * Restricting to common days makes the comparison fair: every model is scored
  * on the same set of days. Records of models not in model_names are ignored.
  *
- * \param records Forecast records.
+ * \param records Forecast records, e.g. from rolling_forecasts().
  * \param model_names Models to compare; the output follows this order.
  * \return One ModelMetrics per name.
  */
