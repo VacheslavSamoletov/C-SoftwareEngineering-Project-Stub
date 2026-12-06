@@ -21,7 +21,8 @@ add_library(vol_core STATIC
     src/core/daily_rv.cpp
     src/core/ols.cpp
     src/core/naive_model.cpp
-    src/core/har_model.cpp)
+    src/core/har_model.cpp
+    src/core/evaluation.cpp)
 target_include_directories(vol_core PUBLIC src/core)
 vol_set_warnings(vol_core)
 
