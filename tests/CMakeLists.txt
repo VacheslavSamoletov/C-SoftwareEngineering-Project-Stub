@@ -37,3 +37,8 @@ add_executable(models_test models_test.cpp)
 target_link_libraries(models_test PRIVATE vol_core GTest::gtest_main)
 vol_set_warnings(models_test)
 gtest_discover_tests(models_test)
+
+add_executable(evaluation_test evaluation_test.cpp)
+target_link_libraries(evaluation_test PRIVATE vol_core GTest::gtest_main)
+vol_set_warnings(evaluation_test)
+gtest_discover_tests(evaluation_test)
