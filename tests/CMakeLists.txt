@@ -42,3 +42,8 @@ add_executable(evaluation_test evaluation_test.cpp)
 target_link_libraries(evaluation_test PRIVATE vol_core GTest::gtest_main)
 vol_set_warnings(evaluation_test)
 gtest_discover_tests(evaluation_test)
+
+add_executable(csv_writer_test csv_writer_test.cpp)
+target_link_libraries(csv_writer_test PRIVATE vol_adapters GTest::gtest_main)
+vol_set_warnings(csv_writer_test)
+gtest_discover_tests(csv_writer_test)

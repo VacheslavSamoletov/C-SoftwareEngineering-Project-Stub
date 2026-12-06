@@ -27,7 +27,9 @@ target_include_directories(vol_core PUBLIC src/core)
 vol_set_warnings(vol_core)
 
 # Adapters: file formats (CSV snapshot), depends on the core
-add_library(vol_adapters STATIC src/adapters/csv_snapshot.cpp)
+add_library(vol_adapters STATIC
+    src/adapters/csv_snapshot.cpp
+    src/adapters/csv_writer.cpp)
 target_include_directories(vol_adapters PUBLIC src/adapters)
 target_link_libraries(vol_adapters PUBLIC vol_core)
 vol_set_warnings(vol_adapters)
