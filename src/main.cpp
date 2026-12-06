@@ -24,6 +24,7 @@ const char* const kHelp =
     "\n"
     "Usage:\n"
     "  main run --data DIR --tickers T1 [T2 ...] [--window N] [--min-fill X] [--out DIR]\n"
+    "  main run --help\n"
     "  main --help\n"
     "\n"
     "Options:\n"
@@ -35,6 +36,24 @@ const char* const kHelp =
     "\n"
     "Output: forecasts.csv, metrics.csv, params.csv, data_quality.csv in --out.\n"
     "Exit codes: 0 success, 1 run error, 2 invalid arguments.\n";
+
+const char* const kRunHelp =
+    "Usage: main run --data DIR --tickers T1 [T2 ...] [--window N] [--min-fill X] [--out DIR]\n"
+    "\n"
+    "Reads DIR/TICKER_1m.csv for every ticker, computes daily realized variance in the\n"
+    "10:00-18:40 window, forecasts it one day ahead with the naive and HAR models on a\n"
+    "rolling window and writes the results to --out.\n"
+    "\n"
+    "Options:\n"
+    "  --data DIR      directory with TICKER_1m.csv snapshots (required)\n"
+    "  --tickers ...   one or more tickers, e.g. SBER GAZP (required)\n"
+    "  --window N      rolling window, trading days, integer >= 1 (default 500)\n"
+    "  --min-fill X    minimal share of the 520 window minutes with a candle, (0, 1] (default 0.8)\n"
+    "  --out DIR       output directory (default out)\n"
+    "  -h, --help      show this help\n"
+    "\n"
+    "Files: forecasts.csv, metrics.csv, params.csv, data_quality.csv.\n"
+    "If any ticker fails, nothing is written and the exit code is 1.\n";
 
 struct UsageError {
     std::string message;
@@ -168,6 +187,12 @@ int main(int argc, char** argv) {
     try {
         if (args[0] != "run") {
             throw UsageError{"unknown command '" + args[0] + "'"};
+        }
+        for (std::size_t i = 1; i < args.size(); ++i) {
+            if (args[i] == "--help" || args[i] == "-h") {
+                std::cout << kRunHelp;
+                return 0;
+            }
         }
         cfg = parse_run({args.begin() + 1, args.end()});
     } catch (const UsageError& e) {

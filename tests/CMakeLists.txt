@@ -52,3 +52,15 @@ add_executable(run_test run_test.cpp)
 target_link_libraries(run_test PRIVATE vol_app GTest::gtest_main)
 vol_set_warnings(run_test)
 gtest_discover_tests(run_test)
+
+# Command line: "main run --help" / "main run -h" print the run help and exit with 0.
+# PASS_REGULAR_EXPRESSION ignores the exit code, so each form has two tests.
+foreach(flag IN ITEMS --help -h)
+    add_test(NAME main_run_help${flag}_exit_code COMMAND main run ${flag})
+    add_test(NAME main_run_help${flag}_text COMMAND main run ${flag})
+    set_tests_properties(main_run_help${flag}_text PROPERTIES
+        PASS_REGULAR_EXPRESSION "Usage: main run --data DIR")
+endforeach()
+# Invalid arguments exit with 2.
+add_test(NAME main_bad_window COMMAND main run --data . --tickers SBER --window x)
+set_tests_properties(main_bad_window PROPERTIES WILL_FAIL TRUE)
